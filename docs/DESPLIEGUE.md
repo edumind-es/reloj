@@ -19,3 +19,10 @@ Nada de esto se aplica solo. Los pasos que tocan `/etc` los hace Luis o un scrip
    - abrir la app, instalarla y probar sin conexión.
 
 La raíz es `/var/www/reloj/public`: el repo, las pruebas y `deploy/` quedan fuera de la web.
+
+## Publicar una versión nueva
+
+`scripts/desplegar.sh` pasa las pruebas y deja en `dist/` una copia de `public/`. Lo ejecuta el
+lanzador de despliegues sobre un commit de `main` con el CI en verde, dentro de una caja aislada;
+después publica esa carpeta como una versión nueva y conserva la anterior para poder volver atrás.
+El script no toca el servidor: solo prepara `dist/`.
