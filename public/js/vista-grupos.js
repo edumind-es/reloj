@@ -198,7 +198,9 @@ export function montar(raiz, ctx) {
     c.digitos.textContent = T.formatear(r);
     c.bar.actualizar(f, est);
     c.el.dataset.estado = est;
-    c.palabra.textContent = palabraForzada || t('grupo_' + est);
+    // Parado a medias (ni sin empezar ni terminado): la palabra dice «En pausa»
+    const enPausa = !T.enMarcha(tm) && est !== 'listo' && est !== 'fin';
+    c.palabra.textContent = palabraForzada || t(enPausa ? 'en_pausa' : 'grupo_' + est);
     if (c.btnPlay) {
       const k = T.enMarcha(tm) ? 'pausa' : 'play';
       if (c.ultimoPlay !== k) {
