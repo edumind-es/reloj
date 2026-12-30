@@ -339,7 +339,17 @@ body.enfoque .escenario { min-height: 0; }
 body.enfoque .escenario .digitos { font-size: clamp(5rem, 22vw, 26rem); }
 body.enfoque .disco { width: min(84vw, 72vh); }
 body.enfoque .anillo { width: min(70vw, 62vh); }
-body.enfoque .semaforo { width: min(40vw, 60vh, 300px); }
+body.enfoque .semaforo { width: min(40vw, 32vh, 300px); } /* el semáforo mide 2,2 veces su ancho de alto */
+/* En apaisado la figura y la lectura van siempre lado a lado: si bajan a otra
+   fila, el escenario crece y los controles quedan fuera de la ventana. La
+   figura cede ancho antes que el texto. */
+@media (orientation: landscape) {
+  body.enfoque .escenario { flex-wrap: nowrap; }
+  body.enfoque .figura { min-width: 0; }
+  body.enfoque .figura svg { max-width: 100%; }
+  body.enfoque .figura + .lectura { flex: none; }
+  body.enfoque .figura + .lectura .digitos { font-size: clamp(3rem, 10vw, 26rem); }
+}
 body.enfoque .grupos { display: grid; grid-template-rows: auto auto 1fr; min-height: calc(100dvh - 24px); }
 body.enfoque .rejilla { grid-auto-rows: 1fr; }
 body.enfoque .grupo { align-content: center; }
