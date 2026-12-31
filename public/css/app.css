@@ -350,6 +350,14 @@ body.enfoque .semaforo { width: min(40vw, 32vh, 300px); } /* el semáforo mide 2
   body.enfoque .figura + .lectura { flex: none; }
   body.enfoque .figura + .lectura .digitos { font-size: clamp(3rem, 10vw, 26rem); }
 }
+/* Móvil tumbado (poca altura): menos relleno y la figura acotada por el alto,
+   para que los controles no se salgan por abajo. */
+@media (orientation: landscape) and (max-height: 480px) {
+  body.enfoque .aula .escenario { padding: 8px 24px; }
+  body.enfoque .aula .controles { margin-top: 10px; }
+  body.enfoque .disco { width: min(84vw, 58vh); }
+  body.enfoque .semaforo { width: min(40vw, 26vh, 300px); }
+}
 body.enfoque .grupos { display: grid; grid-template-rows: auto auto 1fr; min-height: calc(100dvh - 24px); }
 body.enfoque .rejilla { grid-auto-rows: 1fr; }
 body.enfoque .grupo { align-content: center; }
@@ -369,6 +377,39 @@ body.enfoque .rejilla[data-n="2"] .digitos { font-size: clamp(4rem, 16vw, 18rem)
   .idioma { max-width: 8.5em; }
   .controles .btn-principal { flex-basis: 100%; order: -1; }
   .escenario { padding: 16px; gap: 16px; }
+}
+/* Móvil en vertical, vista normal del modo aula: la figura, el tiempo, Empezar
+   y las duraciones rápidas caben sin bajar. Se gana altura compactando lo que
+   rodea al escenario (cabecera, tipos, controles y duraciones en una fila cada
+   uno) y, lo justo, la figura. El modo pantalla (body.enfoque) no se toca. */
+@media (max-width: 560px) and (orientation: portrait) {
+  body:not(.enfoque) .cabecera { column-gap: 8px; }
+  body:not(.enfoque) .cabecera .btn { padding: 0 10px; }
+  body:not(.enfoque) main { padding-top: 12px; }
+  /* Tipos de temporizador: tres columnas iguales, sin icono */
+  .aula .config-tipo { margin-bottom: 12px; }
+  .aula .config-tipo .selector { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .aula .config-tipo .btn { padding: 0 4px; font-size: 0.9rem; line-height: 1.1; text-align: center; }
+  .aula .config-tipo .btn .icono { display: none; }
+  [data-estilo="lamina"] .aula .config-tipo .btn { font-size: 0.8rem; letter-spacing: 0.02em; }
+  /* Escenario: altura mínima menor y la figura acotada por el alto */
+  body:not(.enfoque) .aula .escenario { min-height: 30vh; padding: 12px; gap: 10px; }
+  body:not(.enfoque) .aula .disco { width: min(78vw, 33vh, 400px); }
+  body:not(.enfoque) .aula .anillo { width: min(70vw, 23vh, 320px); }
+  body:not(.enfoque) .aula .semaforo { width: min(34vw, 15vh, 170px); }
+  body:not(.enfoque) .aula .lectura { gap: 4px; }
+  /* Controles en una sola fila: Empezar ocupa el hueco que dejan los iconos */
+  body:not(.enfoque) .aula .controles { margin-top: 12px; gap: 8px; }
+  body:not(.enfoque) .aula .controles .btn { padding: 0; }
+  body:not(.enfoque) .aula .controles .btn-principal { flex: 1 1 140px; order: 0; padding: 0 12px; }
+  /* Duraciones rápidas: una fila de botones iguales (el texto parte en dos líneas si no cabe) */
+  .aula > .config { margin-top: 14px; }
+  .aula .config-bloque { flex-basis: 100%; }
+  .aula .rapidos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .aula .rapidos .btn { padding: 0; font-size: 0.9rem; line-height: 1.1; text-align: center; }
+  [data-estilo="lamina"] .aula .rapidos .btn { font-size: 0.75rem; letter-spacing: 0; }
+  /* Con tres botones o menos (sesiones tipo, de texto largo) hay sitio para un margen interior */
+  .aula .rapidos .btn:first-child:nth-last-child(-n+3), .aula .rapidos .btn:first-child:nth-last-child(-n+3) ~ .btn { padding: 0 8px; }
 }
 
 /* ---------- Impresión: nada que imprimir salvo el registro ---------- */
