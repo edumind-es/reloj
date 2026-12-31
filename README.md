@@ -56,7 +56,7 @@ Para los grupos no hacen falta nombres de alumnado: pon animales o colores.
 
 Sí. Es gratuito y libre: puedes usarlo, copiarlo, estudiarlo y modificarlo. Si publicas tu versión, tiene que seguir siendo libre y citar su origen. La licencia es doble, AGPL-3.0 o posterior o EUPL-1.2, [a tu elección](LICENSE).
 
-El nombre y el logo EDUmind® son una marca registrada: [qué puedes hacer con ellos](TRADEMARKS.md).
+EDUmind® es marca registrada. Puedes usar la app y compartirla gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, [pide permiso](TRADEMARKS.md).
 
 Reloj EDUmind es un proyecto personal, no un producto oficial de ninguna administración.
 
